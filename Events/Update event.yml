@@ -1,0 +1,29 @@
+info:
+  name: Update event
+  type: http
+  seq: 1
+
+http:
+  method: PUT
+  url: http://localhost:8080/api/v1/events/4
+  headers:
+    - name: Contet-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Go Conference",
+        "ownerId": 1,
+        "description": "A conference about Go programming",
+        "date": "2027-05-20T00:00:00Z",
+        "location": "New York"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
